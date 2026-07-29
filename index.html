@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bai-6-su-dung-bang-tinh-co-ban-36 — Bài làm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F3EC;
+    --paper-dim:#EEEADF;
+    --ink:#1B2B3A;
+    --ink-soft:#3E5165;
+    --navy:#1F3A5F;
+    --navy-deep:#152A45;
+    --gold:#D9A62E;
+    --gold-soft:#F1DFA8;
+    --good:#2E7D4F;
+    --good-bg:#E4F3EA;
+    --bad:#B4402B;
+    --bad-bg:#FBE7E2;
+    --line: rgba(27,43,58,0.14);
+    --shadow: 0 10px 30px rgba(21,42,69,0.10);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 90% -10%, rgba(217,166,46,0.10), transparent 60%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    padding:40px 20px 80px;
+  }
+  .wrap{max-width:820px;margin:0 auto;}
+
+  /* ---- Header ---- */
+  header{margin-bottom:34px;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--navy);
+    font-weight:700;
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:2px;background:var(--gold);display:inline-block;
+  }
+  h1{
+    font-family:'Lora',serif;
+    font-weight:700;
+    font-size:clamp(28px,4vw,38px);
+    line-height:1.15;
+    margin:0 0 10px;
+    color:var(--navy-deep);
+  }
+  .sub{
+    color:var(--ink-soft);
+    font-size:15px;
+    line-height:1.6;
+    max-width:560px;
+  }
+
+  /* ---- Upload card ---- */
+  .card{
+    background:#fff;
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--line);
+  }
+  .upload-card{padding:6px;}
+  .dropzone{
+    border:2px dashed rgba(31,58,95,0.28);
+    border-radius:14px;
+    padding:52px 24px;
+    text-align:center;
+    cursor:pointer;
+    transition:.2s ease;
+    background:
+      repeating-linear-gradient(135deg, rgba(31,58,95,0.025) 0 10px, transparent 10px 20px);
+  }
+  .dropzone:hover, .dropzone.drag{
+    border-color:var(--gold);
+    background:linear-gradient(rgba(217,166,46,0.06), rgba(217,166,46,0.06));
+  }
+  .dz-icon{
+    width:52px;height:52px;margin:0 auto 16px;
+    border-radius:50%;
+    background:var(--navy);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .dz-icon svg{width:24px;height:24px;stroke:var(--gold-soft);}
+  .dz-title{font-weight:600;font-size:16px;color:var(--navy-deep);margin-bottom:6px;}
+  .dz-sub{font-size:13px;color:var(--ink-soft);}
+  .dz-sub b{color:var(--navy);}
+  input[type=file]{display:none;}
+
+  .format-note{
+    margin-top:16px;
+    padding:14px 16px;
+    border-radius:12px;
+    background:var(--paper-dim);
+    font-size:13px;
+    color:var(--ink-soft);
+    line-height:1.6;
+  }
+  .format-note code{
+    font-family:'JetBrains Mono',monospace;
+    background:rgba(31,58,95,0.08);
+    padding:1px 6px;
+    border-radius:5px;
+    font-size:12px;
+    color:var(--navy);
+  }
+
+  .error-box{
+    margin-top:16px;
+    padding:14px 16px;
+    border-radius:12px;
+    background:var(--bad-bg);
+    color:var(--bad);
+    font-size:13.5px;
+    line-height:1.6;
+    display:none;
+  }
+
+  /* ---- Quiz header / summary ---- */
+  .quiz-topbar{
+    position:sticky; top:14px; z-index:20;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:14px;
+    background:var(--navy-deep);
+    color:#fff;
+    padding:14px 20px;
+    border-radius:14px;
+    box-shadow:var(--shadow);
+    margin-bottom:26px;
+    flex-wrap:wrap;
+  }
+  .quiz-topbar .fname{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--gold-soft);
+    letter-spacing:.02em;
+    max-width:280px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .score-pill{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    font-weight:700;
+    background:rgba(255,255,255,0.12);
+    padding:8px 14px;
+    border-radius:999px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .score-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);}
+  .reset-btn{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.35);
+    color:#fff;
+    font-size:12.5px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    padding:8px 14px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:.15s;
+  }
+  .reset-btn:hover{background:rgba(255,255,255,0.14);}
+
+  /* ---- Question card ---- */
+  .qcard{
+    background:#fff;
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--line);
+    padding:24px 26px 22px;
+    margin-bottom:20px;
+    position:relative;
+    overflow:hidden;
+  }
+  .qcard::before{
+    content:"";
+    position:absolute; left:0; top:0; bottom:0; width:4px;
+    background:var(--gold-soft);
+  }
+  .qcard.answered::before{background:var(--navy);}
+  .qhead{
+    display:flex; gap:14px; align-items:flex-start;
+    margin-bottom:18px;
+  }
+  .qnum{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:14px;
+    color:var(--navy);
+    background:var(--gold-soft);
+    min-width:34px; height:34px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .qtext{
+    font-family:'Lora',serif;
+    font-weight:600;
+    font-size:17px;
+    line-height:1.5;
+    color:var(--ink);
+    padding-top:4px;
+  }
+
+  .options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:16px;
+  }
+  @media (max-width:520px){ .options{grid-template-columns:1fr;} }
+
+  .opt{
+    display:flex;align-items:center;gap:12px;
+    padding:12px 14px;
+    border-radius:12px;
+    border:1.5px solid var(--line);
+    cursor:pointer;
+    transition:.15s;
+    background:var(--paper);
+  }
+  .opt:hover{border-color:var(--navy); background:#fff;}
+  .opt input{display:none;}
+  .bubble{
+    width:28px;height:28px;border-radius:50%;
+    border:2px solid var(--ink-soft);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;font-size:13px;
+    color:var(--ink-soft);
+    flex-shrink:0;
+    transition:.15s;
+  }
+  .opt.selected{
+    border-color:var(--navy);
+    background:#fff;
+    box-shadow:0 0 0 1px var(--navy) inset;
+  }
+  .opt.selected .bubble{
+    background:var(--navy);
+    border-color:var(--navy);
+    color:#fff;
+  }
+  .opt-text{font-size:14.5px; line-height:1.4; color:var(--ink);}
+
+  .opt.correct{
+    border-color:var(--good);
+    background:var(--good-bg);
+  }
+  .opt.correct .bubble{background:var(--good);border-color:var(--good);color:#fff;}
+  .opt.wrong{
+    border-color:var(--bad);
+    background:var(--bad-bg);
+  }
+  .opt.wrong .bubble{background:var(--bad);border-color:var(--bad);color:#fff;}
+  .opt.locked{cursor:default;}
+
+  .qfoot{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    flex-wrap:wrap;
+  }
+  .check-btn{
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    font-size:13.5px;
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    padding:11px 22px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:.15s;
+  }
+  .check-btn:hover{background:var(--navy-deep);}
+  .check-btn:disabled{opacity:.5; cursor:not-allowed;}
+  .result-msg{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    font-weight:700;
+  }
+  .result-msg.good{color:var(--good);}
+  .result-msg.bad{color:var(--bad);}
+
+  .hidden{display:none !important;}
+
+  .loading{
+    text-align:center; padding:40px 20px; color:var(--ink-soft);
+    font-family:'JetBrains Mono',monospace; font-size:13px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Phiếu trả lời trắc nghiệm</div>
+    <h1>bai-6-su-dung-bang-tinh-co-ban-36</h1>
+    <div class="sub">Chọn đáp án A, B, C hoặc D cho từng câu, sau đó bấm <b>Kiểm tra</b> để xem kết quả.</div>
+  </header>
+  <div id="quizSection"></div>
+</div>
+<script>
+let quizState = [{"number":"1","text":"Câu 1 Trong Excel 2010, để tắt hoặc mở thanh Menu Ribbon, dùng tổ hợp phím nào sau đây? Select one:","answers":[{"label":"A","text":"Ctrl + F2","correct":false},{"label":"B","text":"Ctrl + F1","correct":true},{"label":"C","text":"Shift + F1","correct":false},{"label":"D","text":"Alt + F1","correct":false}]},{"number":"2","text":"Câu 2 Để thiết lập thời gian tự động lưu trữ của phần mềm bảng tính Microsoft Excel, sau khi chọn lệnh File\\Options, thiết đặt lại thông số nào sau đây? Select one:","answers":[{"label":"A","text":"Save AutoRecover information every","correct":true},{"label":"B","text":"AutoRecover","correct":false},{"label":"C","text":"AutoRecover file location","correct":false},{"label":"D","text":"Default local file location","correct":false}]},{"number":"3","text":"Câu 3 Để thiết lập nơi lưu trữ tạm của phần mềm bảng tính Microsoft Excel, sau khi chọn lệnh File\\Options, thiết đặt lại thông số nào sau đây? Select one:","answers":[{"label":"A","text":"Save files","correct":false},{"label":"B","text":"Default local file location","correct":false},{"label":"C","text":"Save files in this format","correct":false},{"label":"D","text":"AutoRecover file location","correct":true}]},{"number":"4","text":"Câu 4 Để thiết lập nơi lưu trữ mặc định của phần mềm bảng tính Microsoft Excel, sau khi chọn lệnh File\\Options, thiết đặt lại thông số nào sau đây? Select one:","answers":[{"label":"A","text":"Save AutoRecover","correct":false},{"label":"B","text":"Default local","correct":false},{"label":"C","text":"Default local file location","correct":true},{"label":"D","text":"Save AutoRecover information every","correct":false}]},{"number":"5","text":"Câu 5 Để thiết lập font chữ mặc định của phần mềm bảng tính Microsoft Excel, sau khi chọn lệnh File\\Options, thiết đặt lại thông số nào sau đây? Select one:","answers":[{"label":"A","text":"Use this as the default font","correct":true},{"label":"B","text":"Font size","correct":false},{"label":"C","text":"Font color","correct":false},{"label":"D","text":"Font name","correct":false}]},{"number":"6","text":"Câu 6 Để thiết lập chế độ hiển thị cửa sổ làm việc mặc định của phần mềm bảng tính Microsoft Excel, sau khi chọn lệnh File\\Options, thiết đặt lại thông số nào sau đây? Select one:","answers":[{"label":"A","text":"Default view sheets","correct":false},{"label":"B","text":"Font size","correct":false},{"label":"C","text":"Include this many sheets","correct":false},{"label":"D","text":"Default view for new sheets","correct":true}]},{"number":"7","text":"Câu 7 Trong Excel 2010, sử dụng phím nào để chuyển qua lại giữa các dạng địa chỉ Select one:","answers":[{"label":"A","text":"F9","correct":false},{"label":"B","text":"F4","correct":true},{"label":"C","text":"F1","correct":false},{"label":"D","text":"F2","correct":false}]},{"number":"8","text":"Câu 8 Trong Excel 2010, khi nhập dữ liệu vào trong 1 ô, sử dụng phím hoặc tổ hợp phím nào để xuống dòng trong cùng 1 ô? Select one:","answers":[{"label":"A","text":"Enter","correct":false},{"label":"B","text":"Ctrl + Enter","correct":false},{"label":"C","text":"Alt + Enter","correct":true},{"label":"D","text":"Shift + Enter","correct":false}]},{"number":"9","text":"Câu 9 Trong Excel 2010, giả sử đang ở ô C5 sử dụng tổ hợp phím nào để di chuyển con trỏ sang ô B5? Select one:","answers":[{"label":"A","text":"Shift + Home","correct":false},{"label":"B","text":"Ctrl + Tab","correct":false},{"label":"C","text":"Shift + Tab","correct":true},{"label":"D","text":"Shift + Enter","correct":false}]},{"number":"10","text":"Câu 10 Trong Excel 2010, nút lệnh Merge & Center có chức năng gì? Select one:","answers":[{"label":"A","text":"Tính tích","correct":false},{"label":"B","text":"Trộn nhiều ô thành một ô","correct":true},{"label":"C","text":"Dò tìm","correct":false},{"label":"D","text":"Tính tổng","correct":false}]},{"number":"11","text":"Câu 11 Giả sử cần nhập 0012 vào cột SBD trong bảng tính, thực hiện cách nào sau đây để có kết quả hiển thị trên bảng tính là 0012: Select one:","answers":[{"label":"A","text":"\"0012","correct":false},{"label":"B","text":"0012","correct":false},{"label":"C","text":"(0012)","correct":false},{"label":"D","text":"'0012","correct":true}]},{"number":"12","text":"Câu 12 Trong Excel 2010, để mở chức năng trợ giúp của hệ thống, dùng phím nào? Select one:","answers":[{"label":"A","text":"F9","correct":false},{"label":"B","text":"F1","correct":true},{"label":"C","text":"F11","correct":false},{"label":"D","text":"F2","correct":false}]},{"number":"13","text":"Câu 13 Trong Excel 2010, nút lệnh AutoSum có chức năng gì? Select one:","answers":[{"label":"A","text":"Dùng để tính các hàm thống kê (tổng; giá trị lớn nhất, nhỏ nhất; giá trị trung bình cộng)","correct":true},{"label":"B","text":"Trộn ô","correct":false},{"label":"C","text":"Dò tìm","correct":false},{"label":"D","text":"Tính tổng theo điều kiện","correct":false}]},{"number":"14","text":"Câu 14 Trong Excel 2010, để chèn liên kết ta dùng tổ hợp phím nào? Select one:","answers":[{"label":"A","text":"Ctrl + K","correct":true},{"label":"B","text":"Ctrl + C","correct":false},{"label":"C","text":"Ctrl + H","correct":false},{"label":"D","text":"Ctrl + P","correct":false}]},{"number":"15","text":"Câu 15 Trong Excel 2010, để đưa con trỏ về ô A1 của bảng tính, ta dùng tổ hợp phím nào? Select one:","answers":[{"label":"A","text":"Shift + Home","correct":false},{"label":"B","text":"Ctrl + P","correct":false},{"label":"C","text":"Ctrl + Home","correct":true},{"label":"D","text":"Alt + Home","correct":false}]},{"number":"16","text":"Câu 16 Trong Excel 2010, chức năng Sort Z to A trong nhóm Sort & Filter dùng để làm gì? Select one:","answers":[{"label":"A","text":"Sắp xếp dữ liệu giảm dần","correct":true},{"label":"B","text":"Sắp xếp dữ liệu theo nhóm","correct":false},{"label":"C","text":"Trích lọc dữ liệu","correct":false},{"label":"D","text":"Sắp xếp dữ liệu tăng dần","correct":false}]},{"number":"17","text":"Câu 17 Trong Excel 2010, chức năng View\\Freeze Panes\\Freeze Top Row dùng để làm gì? Select one:","answers":[{"label":"A","text":"Cố định sheet","correct":false},{"label":"B","text":"Cố định dòng thứ 2","correct":false},{"label":"C","text":"Cố định dòng đầu tiên","correct":true},{"label":"D","text":"Cố định cột đầu tiên","correct":false}]},{"number":"18","text":"Câu 18 Trong Excel 2010, khi thiết lập độ rộng của cột B=0 thì cột B sẽ? Select one:","answers":[{"label":"A","text":"bị xóa","correct":false},{"label":"B","text":"bị ẩn","correct":true},{"label":"C","text":"bị nhập vào với cột A","correct":false},{"label":"D","text":"bị nhập vào với cột C","correct":false}]},{"number":"19","text":"Câu 19 Trong Excel 2010, chọn Then by khi sắp xếp dữ liệu có nghĩa là gì? Select one:","answers":[{"label":"A","text":"Sắp xếp trên 1 trường","correct":false},{"label":"B","text":"Sắp xếp trên vùng tiêu đề","correct":false},{"label":"C","text":"Sắp xếp trên nhiều trường","correct":true},{"label":"D","text":"Vùng sắp xếp không có tiêu đề","correct":false}]},{"number":"20","text":"Câu 20 Trong các phần mềm sau đây, phần mềm nào không phải là phần mềm bảng tính? Select one:","answers":[{"label":"A","text":"Microsoft Excel","correct":false},{"label":"B","text":"Notepad","correct":true},{"label":"C","text":"Google Sheet","correct":false},{"label":"D","text":"OpenOffice Calc","correct":false}]},{"number":"21","text":"Câu 21 Trong Excel 2010, để tạo một bảng tính mới ta sử dụng tổ hợp phím nào? Select one:","answers":[{"label":"A","text":"Ctrl + S","correct":false},{"label":"B","text":"Ctrl + O","correct":false},{"label":"C","text":"ALT + Z","correct":false},{"label":"D","text":"Ctrl + N","correct":true}]},{"number":"22","text":"Câu 22 Trong Excel 2010, tập hợp các bảng tính trong một tập tin Excel được gọi là một? Select one:","answers":[{"label":"A","text":"Document","correct":false},{"label":"B","text":"Worksheet","correct":false},{"label":"C","text":"sheet","correct":false},{"label":"D","text":"Workbook","correct":true}]},{"number":"23","text":"Câu 23 Trong Excel 2010, để mở một tập tin bảng tính đã có sẵn, ta dùng tổ hợp phím nào? Select one:","answers":[{"label":"A","text":"Shift + O","correct":false},{"label":"B","text":"Ctrl + O","correct":true},{"label":"C","text":"Ctrl + S","correct":false},{"label":"D","text":"Ctrl + N","correct":false}]},{"number":"24","text":"Câu 24 Trong Excel 2010, để lưu một tập tin bảng tính, ta dùng tổ hợp phím nào? Select one:","answers":[{"label":"A","text":"Ctrl + O","correct":false},{"label":"B","text":"Alt + P","correct":false},{"label":"C","text":"Ctrl + S","correct":true},{"label":"D","text":"Ctrl + P","correct":false}]},{"number":"25","text":"Câu 25 Trong Excel 2010, để lưu một tập tin bảng tính với một tên khác, ta dùng phím tắt nào? Select one:","answers":[{"label":"A","text":"F9","correct":false},{"label":"B","text":"F1","correct":false},{"label":"C","text":"F11","correct":false},{"label":"D","text":"F12","correct":true}]},{"number":"26","text":"Câu 26 Để thiết lập định dạng tập tin lưu trữ của phần mềm bảng tính Microsoft Excel, sau khi chọn lệnh File\\Options, thiết đặt lại thông số nào sau đây? Select one:","answers":[{"label":"A","text":"AutoRecover file location","correct":false},{"label":"B","text":"Save AutoRecover information every","correct":false},{"label":"C","text":"AutoRecover disk location","correct":false},{"label":"D","text":"Save files in this format","correct":true}]},{"number":"27","text":"Câu 27 Trong Excel 2010, để cố định cột A, B, C thực hiện chức năng View\\Freeze Panes, cách xác định vị trí con trỏ chuột nào là đúng? Select one:","answers":[{"label":"A","text":"B1","correct":false},{"label":"B","text":"D1","correct":true},{"label":"C","text":"A1","correct":false},{"label":"D","text":"C1","correct":false}]},{"number":"28","text":"Câu 28 Chỉ ra phát biểu sai trong các phát biểu sau đây? Select one:","answers":[{"label":"A","text":"Sau khi sắp xếp thì chỉ những giá trị nào trong vùng chọn lựa mới thay đổi trật tự","correct":false},{"label":"B","text":"Mỗi lần sắp xếp ta có thể lựa chọn nhiều tiêu chuẩn để sắp xếp","correct":false},{"label":"C","text":"Tại mỗi tiêu chuẩn sắp xếp ta có thể lựa chọn cách sắp xếp tăng dần (Ascending) hoặc giảm dần (Descending)","correct":false},{"label":"D","text":"Không thể sắp xếp dữ liệu của cột chứa giá trị ngày tháng","correct":true}]},{"number":"29","text":"Câu 29 Trong Excel 2010, khi nhập giá trị 2+7 vào ô A5 rồi nhấn Enter thì kết quả tại ô A5 là gì? Select one:","answers":[{"label":"A","text":"#NAME!","correct":false},{"label":"B","text":"9","correct":false},{"label":"C","text":"#VALUE!","correct":false},{"label":"D","text":"2+7","correct":true}]},{"number":"30","text":"Câu 30 Trong Excel 2010, nút fill handle trên đường viền (border) của ô hiện hành tác dụng gì? Select one:","answers":[{"label":"A","text":"xác định ô hiện hành","correct":false},{"label":"B","text":"Xác định màu đường viền","correct":false},{"label":"C","text":"Xác định dữ liệu hiện hành","correct":false},{"label":"D","text":"Sao chép dữ liệu, công thức","correct":true}]},{"number":"31","text":"Câu 31 Trong Excel 2010, tại ô F3 có công thức =A5 + Sheet2!G$4, sau khi sao chép công thức từ ô F3 sang ô F4 thì công thức tại ô F4 là gì? Select one:","answers":[{"label":"A","text":"A6 + Sheet2!G$4","correct":true},{"label":"B","text":"A4 + Sheet2!G$4","correct":false},{"label":"C","text":"A6 + Sheet2!G$6","correct":false},{"label":"D","text":"A5 + Sheet2!G$4","correct":false}]},{"number":"32","text":"Câu 32 Trong Excel 2010, chọn ô A1, giữ phím SHIFT và nhấp tiếp vào ô D7 có nghĩa là gì? Select one:","answers":[{"label":"A","text":"chỉ có D7 được chọn","correct":false},{"label":"B","text":"chọn 2 ô A1 và D7","correct":false},{"label":"C","text":"Chọn vùng A1:D7","correct":true},{"label":"D","text":"Sao chép dữ liệu từ ô A1 sang ô D7","correct":false}]},{"number":"33","text":"Câu 33 Trong Excel 2010, con trỏ ô có tác dụng gì? Select one:","answers":[{"label":"A","text":"sao chép dữ liệu","correct":false},{"label":"B","text":"Xác định ô hiện hành","correct":true},{"label":"C","text":"sao chép công thức","correct":false},{"label":"D","text":"Nhập và hiệu chỉnh công thức","correct":false}]},{"number":"34","text":"Câu 34 Trong Excel 2010, địa chỉ B$1 có thể thay đổi khi sao chép? Select one:","answers":[{"label":"A","text":"Thay đổi cột không thay đổi dòng","correct":true},{"label":"B","text":"Thay đổi dòng và cột","correct":false},{"label":"C","text":"Thay đổi dòng không thay đổi cột","correct":false},{"label":"D","text":"Không thay đổi dòng và cột","correct":false}]},{"number":"35","text":"Câu 35 Trong Excel 2010, có thể chọn bao nhiêu trường tham gia làm điều kiện sắp xếp? Select one:","answers":[{"label":"A","text":"3","correct":false},{"label":"B","text":"Tất cả các trường trong vùng dữ liệu","correct":true},{"label":"C","text":"2","correct":false},{"label":"D","text":"5","correct":false}]},{"number":"36","text":"Câu 36 Trong Excel 2010, để thực hiện sắp xếp nhanh dữ liệu của một bảng theo thứ tự tăng dần, thực hiện theo cách nào sau đây? Select one:","answers":[{"label":"A","text":"chọn Sort, chọn Sort A to Z","correct":false},{"label":"B","text":"chọn Sort, chọn Sort Z to A","correct":false},{"label":"C","text":"Nhấp phải chuột lên cột cần sắp xếp, chọn Sort, chọn Sort Z to A","correct":false},{"label":"D","text":"Nhấp phải chuột lên cột cần sắp xếp, chọn Sort, chọn Sort A to Z","correct":true}]}].map(q => ({...q, checked:false, selected:null}));
+
+function renderQuiz(){
+  const quizSection = document.getElementById('quizSection');
+  quizSection.innerHTML = '';
+
+  const topbar = document.createElement('div');
+  topbar.className = 'quiz-topbar';
+  topbar.innerHTML = '<div class="fname">📝 Bài làm</div><div class="score-pill" id="scorePill"><span class="dot"></span><span id="scoreText"></span></div>';
+  quizSection.appendChild(topbar);
+
+  quizState.forEach((q, qi)=>{
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    card.id = 'qcard-'+qi;
+    const optionsHtml = q.answers.map((a, ai)=>`
+      <label class="opt" data-qi="${qi}" data-ai="${ai}">
+        <input type="radio" name="q${qi}">
+        <span class="bubble">${a.label}</span>
+        <span class="opt-text">${escapeHtml(a.text)}</span>
+      </label>
+    `).join('');
+    card.innerHTML = `
+      <div class="qhead">
+        <div class="qnum">${escapeHtml(String(q.number))}</div>
+        <div class="qtext">${escapeHtml(q.text)}</div>
+      </div>
+      <div class="options">${optionsHtml}</div>
+      <div class="qfoot">
+        <button class="check-btn" data-qi="${qi}">Kiểm tra</button>
+        <span class="result-msg" id="result-${qi}"></span>
+      </div>
+    `;
+    quizSection.appendChild(card);
+  });
+
+  quizSection.querySelectorAll('.opt').forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      const qi = +opt.dataset.qi, ai = +opt.dataset.ai;
+      if(quizState[qi].checked) return;
+      quizState[qi].selected = ai;
+      const card = document.getElementById('qcard-'+qi);
+      card.querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));
+      opt.classList.add('selected');
+    });
+  });
+
+  quizSection.querySelectorAll('.check-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> checkAnswer(+btn.dataset.qi));
+  });
+
+  updateScore();
+}
+
+function checkAnswer(qi){
+  const q = quizState[qi];
+  if(q.checked) return;
+  if(q.selected === null){
+    const resultEl = document.getElementById('result-'+qi);
+    resultEl.textContent = 'Hãy chọn một đáp án trước!';
+    resultEl.className = 'result-msg bad';
+    return;
+  }
+  q.checked = true;
+  const card = document.getElementById('qcard-'+qi);
+  card.classList.add('answered');
+  const opts = card.querySelectorAll('.opt');
+  opts.forEach((o, ai)=>{
+    o.classList.add('locked');
+    if(q.answers[ai].correct) o.classList.add('correct');
+    else if(ai === q.selected) o.classList.add('wrong');
+  });
+  const resultEl = document.getElementById('result-'+qi);
+  const isCorrect = q.answers[q.selected].correct;
+  if(isCorrect){
+    resultEl.textContent = '✓ Chính xác!';
+    resultEl.className = 'result-msg good';
+  } else {
+    const correctLabel = q.answers.find(a=>a.correct).label;
+    resultEl.textContent = '✗ Sai — đáp án đúng là ' + correctLabel;
+    resultEl.className = 'result-msg bad';
+  }
+  card.querySelector('.check-btn').disabled = true;
+  updateScore();
+}
+
+function updateScore(){
+  const total = quizState.length;
+  const answered = quizState.filter(q=>q.checked).length;
+  const correct = quizState.filter(q=>q.checked && q.answers[q.selected] && q.answers[q.selected].correct).length;
+  document.getElementById('scoreText').textContent = `Đã làm ${answered}/${total} — Đúng ${correct}`;
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
